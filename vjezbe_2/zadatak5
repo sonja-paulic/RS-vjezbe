@@ -1,0 +1,36 @@
+
+import asyncio
+
+async def secure_data(podaci):
+    await asyncio.sleep(3)
+
+    enkriptirani_podaci = {
+        'prezime': podaci['prezime'],
+        'broj_kartice': hash(str(podaci['broj_kartice'])),
+        'CVV': hash(str(podaci['CVV']))
+    }
+
+    return enkriptirani_podaci
+
+
+
+async def main():
+
+    osjetljivi_podaci = [
+        {'prezime': 'Polak', 'broj_kartice': '3654475963025569', 'CVV': '342'},
+        {'prezime': 'Kovačević', 'broj_kartice': '3698521477522031', 'CVV': '789'},
+        {'prezime': 'Bilić', 'broj_kartice': '3594876201533961', 'CVV': '532'}
+    ]
+
+    zadaci = [
+        asyncio.create_task(secure_data(podaci))
+        for podaci in osjetljivi_podaci
+    ]
+
+    rezultati = await asyncio.gather(*zadaci)
+
+    for rezultat in rezultati:
+        print(rezultat)
+
+
+asyncio.run(main())

@@ -1,0 +1,34 @@
+import asyncio
+
+async def fetch_users():
+    await asyncio.sleep(3)
+
+    users= [
+        {"ime": "Ida", "prezime": "Polak"},
+        {"ime": "Dominik", "prezime": "Bilić"},
+    ]
+
+    print("Korisnici dohvaćeni")
+    return users
+
+async def fetch_products():
+    await asyncio.sleep(5)
+
+    products= [
+        {"naziv":"Proizvod1"},
+        {"naziv":"Proizvod2"}
+    ]
+
+    print("Proizvodi dohvaćeni")
+    return products
+async def main():
+    users, products = await asyncio.gather(
+        fetch_users(),
+        fetch_products()
+)
+    
+    print("Korisnici:", users)
+    print("Proizvodi:", products)
+
+
+asyncio.run(main())
