@@ -16,7 +16,7 @@ while not broj_je_pogoden:
 
 print("Igra je gotova")
 
-
+#while koristimo za tipa pogodi broj, izvrsavaj nesto dok se ne izvrsi nesto, boolean facts
 
 
 
